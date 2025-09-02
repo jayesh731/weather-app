@@ -17,7 +17,7 @@ const CurrentWeather = ({ data, locationName }: CurrentWeatherProps) => {
   } = data;
 
   return (
-    <Card className="lg:max-w-[50%] ">
+    <Card >
       <CardContent>
         <div className="grid gap-6 md:grid-cols-2">
           <div className="space-y-2">

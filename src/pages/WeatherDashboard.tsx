@@ -2,6 +2,8 @@ import CurrentWeather from "@/components/CurrentWeather";
 import HourlyTemprature from "@/components/HourlyTemprature";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import WeatherDetails from "@/components/WeatherDetails";
+import WeatherForecast from "@/components/WeatherForecast";
 import WeatherSkeleton from "@/components/WeatherSkeleton";
 import { useGeolocation } from "@/hooks/useGeolocation";
 import {
@@ -109,18 +111,26 @@ const WeatherDashboard = () => {
       </div>
 
       <div className="grid gap-6">
-        {/* {weatherQuery.isFetching ? (
+        {weatherQuery.isFetching ? (
           <WeatherSkeleton />
-        ) : ( */}
-          <div className="flex md:grid-cols-2 flex-col lg:flex-row gap-4">
-            <CurrentWeather
-              data={weatherQuery.data}
-              locationName={locationName}
-            />
-            {/* hourly temperature */}
-            <HourlyTemprature data={forecastQuery.data} />
-          </div>
-        {/* // )} */}
+        ) : (
+          <>
+            <div className="grid md:grid-cols-2 gap-6">
+              <CurrentWeather
+                data={weatherQuery.data}
+                locationName={locationName}
+              />
+              {/* hourly temperature */}
+              <HourlyTemprature data={forecastQuery.data} />
+            </div>
+            <div className="grid gap-6 md:grid-cols-2 items-start">
+              {/* details */}
+              <WeatherDetails data={weatherQuery.data} />
+              {/* Forecast */}
+              <WeatherForecast data={forecastQuery.data} />
+            </div>
+          </>
+        )}
       </div>
     </div>
   );

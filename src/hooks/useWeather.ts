@@ -6,6 +6,7 @@ export const WEATHER_KEYS = {
   weather: (coords: Coordinates) => ["weather", coords] as const,
   forecast: (coords: Coordinates) => ["forecast", coords] as const,
   reverseGeocode: (coords: Coordinates) => ["reverseGeocode", coords] as const,
+  searchLocation: (query: string) => ["searchLocation", query] as const,
 } as const;
 
 export function useWeatherQuery(coordinates: Coordinates | null) {
@@ -32,5 +33,14 @@ export function useReverseGeocodeQuery(coordinates: Coordinates | null) {
     queryFn: () =>
       coordinates ? weatherAPI.reverseGeocode(coordinates) : null,
     enabled: !!coordinates,
+  });
+}
+
+export function useLocationSearch(query: string) {
+  return useQuery({
+    queryKey: WEATHER_KEYS.searchLocation(query),
+    queryFn: () =>
+      query ? weatherAPI.searchLocation(query) : null,
+    enabled: query?.length >= 3,
   });
 }
