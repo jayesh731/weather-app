@@ -1,4 +1,5 @@
 import CurrentWeather from "@/components/CurrentWeather";
+import FavoritesCities from "@/components/FavoritesCities";
 import HourlyTemprature from "@/components/HourlyTemprature";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -92,8 +93,9 @@ const WeatherDashboard = () => {
   }
 
   return (
-    <div className="space-y-4 ">
+    <div className="space-y-4 overflow-x-hidden ">
       {/* favorite city */}
+      <FavoritesCities />
       <div className="flex items-center justify-between">
         <h1 className="text-xl font-bold tracking-tight">My Location</h1>
         <Button
@@ -115,7 +117,7 @@ const WeatherDashboard = () => {
           <WeatherSkeleton />
         ) : (
           <>
-            <div className="grid md:grid-cols-2 gap-6">
+            <div className="grid lg:grid-cols-2 gap-6">
               <CurrentWeather
                 data={weatherQuery.data}
                 locationName={locationName}

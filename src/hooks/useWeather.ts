@@ -39,8 +39,7 @@ export function useReverseGeocodeQuery(coordinates: Coordinates | null) {
 export function useLocationSearch(query: string) {
   return useQuery({
     queryKey: WEATHER_KEYS.searchLocation(query),
-    queryFn: () =>
-      query ? weatherAPI.searchLocation(query) : null,
+    queryFn: () => weatherAPI.searchLocation(query),
     enabled: query?.length >= 3,
   });
 }
